@@ -1044,9 +1044,9 @@ if (bnDialog) {
    Work info popup: every item card opens this first
    ========================================================= */
 const CASES = [
-  { t: "VISITKOREA 겨울특집전 이벤트", q: "관광객을 대상으로 분기마다 한국의 계절에 따른 관광지 소개 및 이벤트 안내", r: "디자인 100%", res: ["조회수 약 260만 회", "참여 약 3만 6천 명", "4계절 특집전 중 최고 조회수 기록"], p: ["계절감과 이벤트의 특성을 표현할 수 있는 메인 비주얼 제작으로 방문 유도", "테마에 맞는 일러스트와 다채로운 애니메이션 효과로 이벤트에 대한 흥미를 높여 지속적인 반복 참여를 유도"], tools: "Figma,Photoshop,Illustrator,ChatGPT,Claude" },
+  { t: "VISITKOREA 겨울특집전 이벤트", q: "관광객을 대상으로 분기마다 한국의 계절에 따른 관광지 소개 및 이벤트 안내", r: "디자인 100% · 기획 참여", res: ["조회수 약 260만 회", "참여 약 3만 6천 명", "4계절 특집전 중 최고 조회수 기록", "이전 특집전 평균 대비 조회수 약 326% 수준", "참여자 약 22% 증가"], p: ["붕어빵 굽기 참여형 이벤트 기획에 참여하고, 매일 도장이 쌓이는 적립 방식 설계", "계절감과 이벤트의 특성을 표현할 수 있는 메인 비주얼 제작으로 방문 유도", "테마에 맞는 일러스트와 다채로운 애니메이션 효과로 이벤트에 대한 흥미를 높여 지속적인 반복 참여를 유도"], tools: "Figma,Photoshop,Illustrator,ChatGPT,Claude" },
   { t: "VISITKOREA 가을특집전 이벤트", q: "관광객을 대상으로 분기마다 한국의 계절에 따른 관광지 소개 및 이벤트 안내", r: "디자인 100%", res: ["조회수 약 100만 회", "참여 약 1만 1천 명"], p: ["계절감과 이벤트의 특성을 표현할 수 있는 메인 비주얼 제작으로 방문 유도", "3D·입체 일러스트로 이벤트 콘셉트를 직관적으로 표현해 이용자의 흥미를 유도하고 조회수 향상"], tools: "Figma,Photoshop,Illustrator,ChatGPT,Claude" },
-  { t: "VISITKOREA 종합면세환급 웹사이트", q: "한국관광객이 세금 환급 제도를 한눈에 확인할 수 있는 신규 페이지 제작", r: "디자인 100%", p: ["캐리어·여권·영수증 그래픽으로 첫 화면에서 ‘여행과 환급’ 주제 전달", "OX 퀴즈로 대상을 확인한 뒤 제도 → 조건 → 절차 → 창구 순으로 탐색하도록 구성"], tools: "Figma,Photoshop,Illustrator,ChatGPT" },
+  { t: "VISITKOREA 종합면세환급 웹사이트", q: "외국인 관광객이 세금 환급 제도를 한눈에 확인할 수 있는 신규 페이지 제작", r: "디자인 100%", p: ["방대한 환급 정보를 구조화하고 OX 퀴즈형 콘텐츠와 연결되는 UI/UX 설계", "캐리어·여권·영수증 그래픽으로 첫 화면에서 ‘여행과 환급’ 주제 전달", "OX 퀴즈로 대상을 확인한 뒤 제도 → 조건 → 절차 → 창구 순으로 탐색하도록 구성"], tools: "Figma,Photoshop,Illustrator,ChatGPT" },
   { t: "VISITKOREA 전통시장 이벤트", q: "관광객에게 한국 전통시장의 매력을 소개하고 방문을 유도하는 이벤트 페이지", r: "디자인 100%", p: ["지도를 활용해 지역별 한국 전통시장을 직관적으로 소개", "전통시장을 주제로 한 일러스트로 이벤트를 소개하고 참여를 자연스럽게 유도"], tools: "Figma,Photoshop,Illustrator,ChatGPT" },
   // 5: 페이브커피 (card removed; slot kept so data-case numbers stay the same)
   { t: "페이브커피 랜딩 페이지", q: "커피 프랜차이즈의 강점을 보여 주고 창업 상담 신청으로 이어지는 랜딩 페이지", r: "디자인 100%", p: ["브랜드 아이덴티티와 메인 컬러를 활용해 전체 디자인에 통일감 부여", "콘텐츠를 섹션별로 명확하게 구분하고 이미지와 텍스트를 조화롭게 배치해 가독성과 정보 전달력 향상"], tools: "Photoshop,Illustrator" },
@@ -1057,7 +1057,7 @@ const CASES = [
   null, null, // 10, 11: merged cards, their works live in VARIANTS
   // 12–13: 앱 리뉴얼 제안 (one card, two tabs; the button opens the whole proposal in a new tab)
   { t: "VISITKOREA 앱 메인 화면 리뉴얼 제안", q: "더 간편한 여행 정보 탐색을 위해 리뉴얼한 VISITKOREA 앱 제안 시안", r: "디자인 100%", p: ["복잡하고 정돈되지 않은 메인 화면 개선", "자주 찾는 기능(VISA·교통·기후)과 지역 메뉴를 아이콘으로 묶어 탐색 단순화"], tools: "Figma,Photoshop,Illustrator" },
-  { t: "대한민국 구석구석 앱 메인 화면 리뉴얼 제안", q: "지나친 정보 노출을 줄이고 개인 맞춤 추천 중심으로 리뉴얼한 대한민국 구석구석 앱 메인 화면", r: "디자인 100%", p: ["상단 탭 고정, 메인 배너, 아이콘 서비스 영역으로 정보 구조 간소화", "맞춤 추천·수동 설정, 캘린더형 축제 안내, 평점 그래프 리뷰로 탐색 효율 향상"], tools: "Figma,Photoshop,Illustrator" },
+  { t: "대한민국 구석구석 앱 메인 화면 리뉴얼 제안", q: "지나친 정보 노출을 줄이고 개인 맞춤 추천 중심으로 리뉴얼한 대한민국 구석구석 앱 메인 화면", r: "디자인 100%", res: ["제안서 반영", "차년도 사업 수주 기여"], p: ["상단 탭 고정, 메인 배너, 아이콘 서비스 영역으로 정보 구조 간소화", "맞춤 추천·수동 설정, 캘린더형 축제 안내, 평점 그래프 리뷰로 탐색 효율 향상"], tools: "Figma,Photoshop,Illustrator" },
   null, // 14: merged "agency years" card, its works live in VARIANTS
   { t: "법무법인 홈페이지 솔루션 (E타입)", q: "테마에 맞게 문구와 이미지만 바꿔 간편하게 사이트를 만들 수 있는 템플릿 제작", r: "디자인 100%", p: ["차분한 컬러와 정돈된 레이아웃으로 법률 전문 분야에 신뢰감 형성", "콘텐츠 영역을 명확하게 구분하고 직관적인 메뉴 구조로 사용자 접근성 향상"], tools: "Photoshop,Illustrator" },
   { t: "정직유부 가맹 모집 랜딩 페이지", q: "유부초밥 프랜차이즈의 강점을 설명하고 창업 상담 신청으로 이어지는 랜딩 페이지", r: "디자인 100%", p: ["브랜드 아이덴티티와 메인 컬러를 활용해 전체 디자인에 통일감 부여", "실제 제품 사진과 감각적인 타이포그래피를 활용해 메뉴의 매력과 브랜드 신뢰도 전달"], tools: "Photoshop,Illustrator" },
@@ -1071,7 +1071,7 @@ const VARIANTS = {
   11: [{ k: "배너", n: 9, open: "banners" }, { k: "쿠폰", n: 7, open: "coupons" }],
   14: [
     { k: "비트포비아", n: 6, open: "page", page: "bp", label: "전체 화면 보기", sub: { label: "실제 사이트 보기", href: "https://xdungeon.net/layout/res/home.php?go=main", btn: true } },
-    { k: "법인법무", n: 15, href: "http://sinbiweb4.15440835.com/web/item.pc.php?num=60", label: "실제 사이트 보기" },
+    { k: "법무법인", n: 15, href: "http://sinbiweb4.15440835.com/web/item.pc.php?num=60", label: "실제 사이트 보기" },
     { k: "페이브커피", n: 5, open: "page", page: "fave", label: "전체 화면 보기" },
     { k: "정직유부", n: 16, open: "page", page: "jjpc", label: "PC 화면 보기", sub: { label: "모바일 화면 보기", open: "page", page: "jjm", btn: true }, ext: { label: "실제 사이트 보기", href: "https://jjub0524.com/landing/web/home.php" } },
   ],
