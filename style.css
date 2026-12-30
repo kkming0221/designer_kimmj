@@ -1703,7 +1703,8 @@ button.px-btn, a.px-btn, .tabs button {
 .work-shot.fit img { object-fit: contain; }
 .works .item:hover img { transform: scale(1.03); }
 .works-nav { display: flex; justify-content: center; align-items: center; gap: 20px; margin-top: 14px; }
-.works-count { min-width: 64px; text-align: center; font: 14px/1 var(--pixel); color: var(--ink); }
+.works-count { min-width: 64px; text-align: center; font: 700 18px/1 var(--kor); letter-spacing: .3px; color: var(--ink); } /* same as the office 0/5 */
+.works-count b { font-weight: 700; color: #D9582A; }
 @media (max-width: 760px) { .works { --card: 84%; --side: 20px; } .works .items { gap: 16px; } }
 @media (max-width: 760px) { .works { --card: 84vw; } }
 

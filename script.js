@@ -1091,7 +1091,7 @@ if (caseDialog) {
   const $ = (sel) => caseDialog.querySelector(sel);
   const go = $(".case-go");
   // popup thumbnails: one shared URL rule, fetched ahead of time so the popup never waits on them
-  const thumbUrl = (n) => (n === 6 ? "assets/work/case-6-t.webp" : `assets/work/case-${n}.webp`);
+  const thumbUrl = (n) => (n === 6 ? "assets/work/case-6-full.webp" : `assets/work/case-${n}.webp`);
   const thumbsOf = (a) => { const n = Number(a.dataset.case); return [thumbUrl(n)]; };
   const pageFirst = (pg) => { const p = pg && document.querySelector(`.work-proxies [data-page="${pg}"]`); return p && p.dataset.href ? p.dataset.href.split(",")[0] : null; };
   function warmTarget(t) { [t && t.page, t && t.sub && t.sub.page].forEach((pg) => { const u = pageFirst(pg); if (u) preload(u); }); }
@@ -1390,7 +1390,8 @@ document.querySelectorAll(".spot").forEach((spot) => spot.addEventListener("clic
   function state() {
     const cards = [...track.querySelectorAll(".item:not(.hide)")], total = cards.length;
     const step = total ? cards[0].offsetWidth + parseFloat(getComputedStyle(track).columnGap || 0) : 1;
-    count.textContent = `${track.scrollLeft >= end() - 4 ? total : Math.min(total, Math.round(track.scrollLeft / step) + 1)} / ${total}`;
+    const now = track.scrollLeft >= end() - 4 ? total : Math.min(total, Math.round(track.scrollLeft / step) + 1);
+    count.replaceChildren(Object.assign(document.createElement("b"), { textContent: now }), `/${total}`);
   }
   /* the track eases toward a target position a little every frame */
   let pos = 0, goal = 0, raf = 0, last = 0;
