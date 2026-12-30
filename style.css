@@ -1722,9 +1722,10 @@ button.px-btn, a.px-btn, .tabs button {
 
 /* ---- portfolio polish: cards, filter, profile, skills ---- */
 .work-shot { position: relative; aspect-ratio: 16 / 10; background: var(--white); }
-.work-shot img, .work-shot.fit img { object-fit: contain; }
-.work-shot .pick { position: absolute; left: 10px; top: 10px; z-index: 1; padding: 6px 9px; background: var(--ink); color: var(--yellow); font: 700 12px/1 var(--kor); font-style: normal; }
-.works .item-info { display: grid; grid-template-rows: auto auto auto; gap: 6px; align-content: start; }
+.work-shot img, .work-shot.fit img { object-fit: cover; object-position: center; }
+.works .item-info { display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; align-content: start; align-items: center; }
+.works .item-info p, .works .item-info h3 { grid-column: 1 / -1; }
+.works .item-info .rep { justify-self: start; padding: 5px 8px; background: var(--ink); color: var(--yellow); font: 700 12px/1 var(--kor); font-style: normal; }
 .works .item-info p, .works .item-info h3 { margin: 0; }
 .works .item-info .year { font: 500 13px/1.4 var(--kor); color: var(--grey); }
 .case-shot img { object-fit: contain; }
@@ -1759,7 +1760,7 @@ button.px-btn, a.px-btn, .tabs button {
 #case .case-body .case-shot.ld { aspect-ratio: 16 / 10 !important; }
 #case .zoomable { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
 #case .case-shot .zoomable { height: 100%; }
-#case .case-body .case-shot img { width: auto; max-width: 100%; height: auto; margin: 0 auto; object-fit: contain; }
+#case .case-body .case-shot img { display: block; width: 100%; height: auto; object-fit: contain; }
 #case .case-list div { grid-template-columns: 140px minmax(0, 1fr); gap: 16px; padding: 16px 0; }
 #case .case-list div[hidden] { display: none; }
 #case .case-list dd { font-size: 17px; line-height: 1.6; }
@@ -1767,9 +1768,8 @@ button.px-btn, a.px-btn, .tabs button {
 #case .case-gallery { display: grid; gap: 32px; margin-top: 32px; }
 #case .case-gallery[hidden] { display: none; }
 #case .case-group h4 { margin: 0 0 12px; font: 800 15px/1.4 var(--kor); color: var(--orange); }
-#case .case-pics { display: grid; justify-items: center; }
-#case .case-pics img { display: block; max-width: 100%; height: auto; margin: 0 auto; min-height: 80px; }
-#case .case-group.narrow .case-pics { max-width: 460px; margin: 0 auto; }
+#case .case-pics { display: grid; grid-template-columns: minmax(0, 1fr); }
+#case .case-pics .zoomable img { display: block; width: 100%; height: auto; min-height: 80px; }
 #case .case-group.grid .case-pics { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 #case .case-group.grid .zoomable img { width: 100%; aspect-ratio: 1; object-fit: contain; }
 .case-nav { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 16px; border-top: 3px solid var(--ink); background: var(--white); }

@@ -1070,15 +1070,12 @@ const DETAIL = {
 /* extra result images shown under the details (all of them already part of this portfolio) */
 const cards = (s, len) => Array.from({ length: len }, (_, i) => `assets/cardnews/${s}/${String(i + 1).padStart(2, "0")}.webp`);
 const GALLERY = {
-  1: [{ cap: "모바일 화면", src: ["assets/work/case-1-m.webp"], cls: "narrow" }],
-  2: [{ cap: "모바일 화면", src: ["assets/work/case-2-m.webp"], cls: "narrow" }],
-  4: [{ cap: "모바일 화면", src: ["assets/work/case-4-m.webp"], cls: "narrow" }],
   6: ["메인", "테마", "예약 · 시간 선택", "예약 · 정보 입력", "공지사항"].map((cap, i) => ({ cap, src: [`assets/agency/bp-${i + 1}.webp`] })),
   8: [8, 8, 8, 8, 10, 7].map((len, i) => ({ cap: `시리즈 ${i + 1}`, src: cards(i + 1, len), cls: "grid" })),
   12: [{ cap: "제안서", page: "vk" }],
   13: [{ cap: "제안서", page: "gs" }],
   15: [{ cap: "PC 화면", src: ["assets/agency/law-1.webp"] }],
-  16: [{ cap: "PC 화면", src: ["assets/agency/jjpc-1.webp"] }, { cap: "모바일 화면", src: ["assets/agency/jjm-1.webp", "assets/agency/jjm-2.webp"], cls: "narrow" }],
+  16: [{ cap: "PC 화면", src: ["assets/agency/jjpc-1.webp"] }],
 };
 const FIT_ALL = new Set([7, 8, 9]); // collages on a cream ground: shown whole inside the same frame (never cropped)
 const SHOT_TOP = new Set([5, 15, 16]); // site captures keep their header
@@ -1109,7 +1106,7 @@ if (caseDialog) {
   const $ = (sel) => caseDialog.querySelector(sel);
   const go = $(".case-go");
   // popup thumbnails: one shared URL rule, fetched ahead of time so the popup never waits on them
-  const thumbUrl = (n) => (n === 6 ? "assets/work/case-6-full.webp" : `assets/work/case-${n}.webp`);
+  const thumbUrl = (n) => `assets/work/case-${n}${n === 6 ? "-full" : n === 8 || n === 15 ? "-thumb" : ""}.webp`;
   const thumbsOf = (a) => { const n = Number(a.dataset.case); return [thumbUrl(n)]; };
   const pageFirst = (pg) => { const p = pg && document.querySelector(`.work-proxies [data-page="${pg}"]`); return p && p.dataset.href ? p.dataset.href.split(",")[0] : null; };
   function warmTarget(t) { [t && t.page, t && t.sub && t.sub.page].forEach((pg) => { const u = pageFirst(pg); if (u) preload(u); }); }
