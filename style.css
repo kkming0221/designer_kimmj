@@ -1875,3 +1875,10 @@ button.px-btn, a.px-btn, .tabs button {
 .floor.f3 { --bar: 48px; image-rendering: pixelated; background: url(assets/img/skill-dots.png) 24px 16px / 80px 16px no-repeat, url(assets/img/skill-title.png) 0 0 / 32px 48px repeat-x, url(assets/img/skill-grid.png) 0 0 / 32px 32px, #ECEBFB; }
 .floor.f3::before { left: 0; right: 0; top: 0; height: 44px; justify-content: center; color: #5B54A8; }
 @media (max-width: 760px) { .floor.f3 { --bar: 48px; background: url(assets/img/skill-dots.png) 24px 16px / 80px 16px no-repeat, url(assets/img/skill-title.png) 0 0 / 32px 48px repeat-x, url(assets/img/skill-grid.png) 0 0 / 32px 32px, #ECEBFB; } .floor.f3::before { left: 0; top: 0; height: 44px; } }
+
+/* 모바일: 1F·3F·4F 배경 패턴 간격을 절반으로 */
+@media (max-width: 760px) {
+  .floor.f1 { background-size: 40px 20px, 64px 76px, 32px 32px; }
+  .floor.f3 { background-size: 80px 16px, 32px 48px, 16px 16px; }
+  .floor.alt.f4 { background-size: 64px 64px !important; }
+}
