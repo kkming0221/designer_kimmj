@@ -1437,7 +1437,7 @@ document.querySelectorAll(".spot").forEach((spot) => spot.addEventListener("clic
 
 
 /* =========================================================
-   Phones: the lobby grows until the character stands clear below GAME START
+   Phones: the lobby grows until the character stands clear below the intro text
    (screen height and text wrapping differ from phone to phone, so it is measured)
    ========================================================= */
 (function lobbyRoom() {
@@ -1447,7 +1447,7 @@ document.querySelectorAll(".spot").forEach((spot) => spot.addEventListener("clic
   const img = plat && plat.querySelector("img");
   if (!inner || !img) return;
   const phone = matchMedia("(max-width: 760px)");
-  const GAP = 26; // clear space between the GAME START button and the character's head
+  const GAP = 26; // clear space between the intro text and the character's head
   function measure() {
     if (!phone.matches) { start.style.removeProperty("--need"); return; }
     const stage = inner.offsetParent; // layout numbers, so the floating animations do not move them
