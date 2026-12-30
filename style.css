@@ -1806,6 +1806,8 @@ button.px-btn, a.px-btn, .tabs button {
 /* education as label / value rows */
 .skill-name small .sep { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: pre; }
 .qrow > .kind { grid-column: 1 / -1; justify-self: start; font: 800 13px/1 var(--kor); font-style: normal; color: #D9582A; margin-bottom: 6px; }
+.qrow > .kind { grid-row: 1; }
+.qrow > .kind ~ .date { grid-row: 2; grid-column: 1 / -1; margin-bottom: 4px; }
 .school { grid-column: 1 / -1; display: grid; gap: 7px; margin: 0; }
 .school > div { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; align-items: baseline; }
 .school dt { font: 700 13px/1.5 var(--kor); color: var(--grey); }
