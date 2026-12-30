@@ -1067,15 +1067,11 @@ const DETAIL = {
   12: { goal: "복잡하고 정돈되지 않은 메인 화면을 개선해 탐색을 단순하게 만드는 것", out: "VISITKOREA 앱 메인 화면 리뉴얼 제안 시안" },
   13: { goal: "지나친 정보 노출을 줄이고 개인 맞춤 추천 중심으로 바꾸는 것", out: "대한민국 구석구석 앱 메인 화면 리뉴얼 제안서" },
 };
-/* extra result images shown under the details (all of them already part of this portfolio) */
-const cards = (s, len) => Array.from({ length: len }, (_, i) => `assets/cardnews/${s}/${String(i + 1).padStart(2, "0")}.webp`);
-const GALLERY = {
-  6: ["메인", "테마", "예약 · 시간 선택", "예약 · 정보 입력", "공지사항"].map((cap, i) => ({ cap, src: [`assets/agency/bp-${i + 1}.webp`] })),
-  8: [8, 8, 8, 8, 10, 7].map((len, i) => ({ cap: `시리즈 ${i + 1}`, src: cards(i + 1, len), cls: "grid" })),
-  12: [{ cap: "제안서", page: "vk" }],
-  13: [{ cap: "제안서", page: "gs" }],
-  15: [{ cap: "PC 화면", src: ["assets/agency/law-1.webp"] }],
-  16: [{ cap: "PC 화면", src: ["assets/agency/jjpc-1.webp"] }],
+/* OUTPUT: two to four key screens per work (only where there is more to show than the main image) */
+const shots = (n, len) => Array.from({ length: len }, (_, i) => `assets/output/${n}-${i + 1}.webp`);
+const OUTPUT = {
+  6: shots(6, 4), 12: shots(12, 3), 13: shots(13, 4), 15: shots(15, 4), 16: shots(16, 4),
+  8: ["1/02", "2/03", "3/02", "5/02"].map((p) => `assets/cardnews/${p}.webp`),
 };
 const FIT_ALL = new Set([7, 8, 9]); // collages on a cream ground: shown whole inside the same frame (never cropped)
 const SHOT_TOP = new Set([5, 15, 16]); // site captures keep their header
@@ -1085,10 +1081,10 @@ const VARIANTS = {
   12: [{ k: "VISITKOREA", n: 12, open: "page", page: "vk", label: "제안서 보기" }, { k: "구석구석", n: 13, open: "page", page: "gs", label: "제안서 보기" }],
   11: [{ k: "배너", n: 9, open: "banners" }, { k: "쿠폰", n: 7, open: "coupons" }],
   14: [
-    { k: "비트포비아", n: 6, href: "https://xdungeon.net/layout/res/home.php?go=main", label: "실제 사이트 보기" },
-    { k: "법무법인", n: 15, href: "http://sinbiweb4.15440835.com/web/item.pc.php?num=60", label: "실제 사이트 보기" },
+    { k: "비트포비아", n: 6, href: "https://xdungeon.net/layout/res/home.php?go=main" },
+    { k: "법무법인", n: 15, href: "http://sinbiweb4.15440835.com/web/item.pc.php?num=60" },
     { k: "페이브커피", n: 5, open: "page", page: "fave", label: "전체 화면 보기" },
-    { k: "정직유부", n: 16, open: "page", page: "jjpc", label: "PC 화면 보기", sub: { label: "모바일 화면 보기", open: "page", page: "jjm", btn: true }, ext: { label: "실제 사이트 보기", href: "https://jjub0524.com/landing/web/home.php" } },
+    { k: "정직유부", n: 16, href: "https://jjub0524.com/landing/web/home.php" },
   ],
 };
 /* popups always open at their very top. Focus goes to the popup itself: phones scroll down to a focused button, which hid the thumbnail */
@@ -1147,17 +1143,20 @@ if (caseDialog) {
     const d = DETAIL[n] || {}; // representative works also state the goal and the deliverable
     $(".case-goal-row").hidden = !d.goal;
     $(".case-goal").textContent = d.goal || "";
-    $(".case-out-row").hidden = !d.out;
+    const pics = OUTPUT[n] || [];
+    $(".case-out-row").hidden = !d.out && !pics.length;
+    $(".case-out").hidden = !d.out;
     $(".case-out").textContent = d.out || "";
+    renderShots(pics, c.t);
     $(".case-scale-row").hidden = !c.s;
     $(".case-scale").textContent = c.s || "";
     $(".case-result-row").hidden = !c.res;
     $(".case-result").replaceChildren(...[].concat(c.res || []).map((t) => Object.assign(document.createElement("span"), { textContent: t })));
     $(".case-point").replaceChildren(...[].concat(c.p).map((t) => Object.assign(document.createElement("span"), { textContent: t })));
     $(".case-tools").replaceChildren(...c.tools.split(",").map((t) => Object.assign(document.createElement("span"), { textContent: t })));
-    renderGallery(n, c.t);
     target = to;
-    go.querySelector("span").textContent = to.label || "작업물 보기";
+    // a live page says so; the winter link is the rebuilt demo, not the original site
+    go.querySelector("span").textContent = to.label || (to.href && n !== 1 ? "실제 사이트 가기" : "작업물 보기");
     go.href = to.href || "#";
     if (to.href) { go.target = "_blank"; go.rel = "noopener"; } else { go.removeAttribute("target"); go.removeAttribute("rel"); }
     // optional second action: a text link under the main button, or (btn) a second yellow button on the same row
@@ -1174,24 +1173,13 @@ if (caseDialog) {
       if (to.sub.href) { sub.target = "_blank"; sub.rel = "noopener"; } else { sub.removeAttribute("target"); sub.removeAttribute("rel"); }
     }
   }
-  const gallery = $(".case-gallery");
-  function renderGallery(n, title) {
-    const groups = (GALLERY[n] || []).map((g) => {
-      const list = g.src || document.querySelector(`.work-proxies [data-page="${g.page}"]`).dataset.href.split(",");
-      const box = Object.assign(document.createElement("div"), { className: `case-group ${g.cls || ""}` });
-      box.append(Object.assign(document.createElement("h4"), { textContent: g.cap }));
-      const pics = Object.assign(document.createElement("div"), { className: "case-pics" });
-      list.forEach((src, i) => {
-        const b = Object.assign(document.createElement("button"), { type: "button", className: "zoomable" });
-        b.setAttribute("aria-label", `${g.cap} ${i + 1} 크게 보기`);
-        b.append(Object.assign(document.createElement("img"), { loading: "lazy", decoding: "async", alt: `${title} ${g.cap} ${i + 1}`, src }));
-        pics.append(b);
-      });
-      box.append(pics);
-      return box;
-    });
-    gallery.hidden = !groups.length;
-    gallery.replaceChildren(...groups);
+  function renderShots(list, title) {
+    $(".case-shots").replaceChildren(...list.map((src, i) => {
+      const b = Object.assign(document.createElement("button"), { type: "button", className: "zoomable" });
+      b.setAttribute("aria-label", `결과물 ${i + 1} 크게 보기`);
+      b.append(Object.assign(document.createElement("img"), { loading: "lazy", decoding: "async", alt: `${title} 결과물 ${i + 1}`, src }));
+      return b;
+    }));
   }
 
   /* click any result image to see it large; click again for the original pixel size */
