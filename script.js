@@ -1378,35 +1378,64 @@ document.querySelectorAll(".spot").forEach((spot) => spot.addEventListener("clic
 })();
 
 /* =========================================================
-   Works slider: arrows, position count, mouse drag
+   Works slider: gliding wheel and drag, position count
    ========================================================= */
 (() => {
   const track = document.querySelector(".works .items");
   if (!track) return;
-  const prev = document.querySelector(".works-btn.wb-prev"), next = document.querySelector(".works-btn.wb-next"), count = document.querySelector(".works-count");
-  const shown = () => [...track.querySelectorAll(".item:not(.hide)")];
-  const step = () => { const c = shown()[0]; return c ? c.offsetWidth + parseFloat(getComputedStyle(track).columnGap || 0) : 0; };
+  const count = document.querySelector(".works-count");
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const end = () => track.scrollWidth - track.clientWidth;
+  const clampX = (x) => Math.max(0, Math.min(end(), x));
   function state() {
-    const total = shown().length, end = track.scrollWidth - track.clientWidth;
-    const i = track.scrollLeft >= end - 4 ? total : Math.min(total, Math.round(track.scrollLeft / (step() || 1)) + 1);
-    count.textContent = `${i} / ${total}`;
-    prev.disabled = track.scrollLeft < 4;
-    next.disabled = track.scrollLeft >= end - 4;
+    const cards = [...track.querySelectorAll(".item:not(.hide)")], total = cards.length;
+    const step = total ? cards[0].offsetWidth + parseFloat(getComputedStyle(track).columnGap || 0) : 1;
+    count.textContent = `${track.scrollLeft >= end() - 4 ? total : Math.min(total, Math.round(track.scrollLeft / step) + 1)} / ${total}`;
   }
-  prev.addEventListener("click", () => track.scrollBy({ left: -step(), behavior: "smooth" }));
-  next.addEventListener("click", () => track.scrollBy({ left: step(), behavior: "smooth" }));
-  track.addEventListener("scroll", () => requestAnimationFrame(state), { passive: true });
-  addEventListener("resize", state);
-  document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => { track.scrollLeft = 0; state(); }));
-  let from = null, left = 0, moved = false;
-  track.addEventListener("pointerdown", (e) => { if (e.pointerType === "mouse" && e.button === 0) { from = e.clientX; left = track.scrollLeft; moved = false; } });
+  /* the track eases toward a target position a little every frame */
+  let pos = 0, goal = 0, raf = 0, last = 0;
+  const stop = () => { cancelAnimationFrame(raf); raf = 0; };
+  function frame(now) {
+    const dt = Math.min(64, now - last); last = now;
+    pos += (goal - pos) * (calm ? 1 : 1 - Math.exp(-dt / 140));
+    if (Math.abs(goal - pos) < .5) pos = goal;
+    track.scrollLeft = pos;
+    raf = pos === goal ? 0 : requestAnimationFrame(frame);
+  }
+  function glide(dx) {
+    if (!raf) { pos = goal = track.scrollLeft; last = performance.now(); raf = requestAnimationFrame(frame); }
+    goal = clampX(goal + dx);
+  }
+  /* a mouse wheel over the cards moves them sideways; at either end the page scrolls on as usual */
+  track.addEventListener("wheel", (e) => {
+    if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) { stop(); return; } // zoom, or a trackpad swiping sideways
+    const dy = e.deltaY * (e.deltaMode === 1 ? 40 : 1), at = raf ? goal : track.scrollLeft;
+    if ((dy < 0 && at <= 1) || (dy > 0 && at >= end() - 1)) return;
+    e.preventDefault();
+    glide(dy);
+  }, { passive: false });
+  /* mouse drag, coasting on after release */
+  let from = null, left = 0, moved = false, px = 0, pt = 0, speed = 0;
+  track.addEventListener("pointerdown", (e) => {
+    stop();
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    from = px = e.clientX; pt = e.timeStamp; left = track.scrollLeft; moved = false; speed = 0;
+  });
   addEventListener("pointermove", (e) => {
     if (from === null) return;
     if (Math.abs(e.clientX - from) > 6) { moved = true; track.classList.add("dragging"); }
-    if (moved) track.scrollLeft = left - (e.clientX - from);
+    if (!moved) return;
+    track.scrollLeft = left - (e.clientX - from);
+    speed = (px - e.clientX) / Math.max(1, e.timeStamp - pt); px = e.clientX; pt = e.timeStamp;
   });
-  addEventListener("pointerup", () => { from = null; track.classList.remove("dragging"); });
+  addEventListener("pointerup", (e) => {
+    if (from !== null && moved && e.timeStamp - pt < 100) glide(speed * 220);
+    from = null; track.classList.remove("dragging");
+  });
   // a drag must not open the card under the pointer
   addEventListener("click", (e) => { if (moved && track.contains(e.target)) { e.preventDefault(); e.stopPropagation(); } moved = false; }, true);
+  track.addEventListener("scroll", () => requestAnimationFrame(state), { passive: true });
+  addEventListener("resize", state);
+  document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => { stop(); track.scrollLeft = 0; state(); }));
   state();
 })();
