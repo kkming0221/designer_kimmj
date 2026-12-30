@@ -1811,3 +1811,27 @@ button.px-btn, a.px-btn, .tabs button {
 .school dd span { display: inline-block; }
 .school dd p { margin: 0; }
 .school dd b { font-weight: 800; font-size: 17px; }
+
+/* ===== 최종 검수: 타이포·행간·정렬 ===== */
+.sec-title span, .map-title span, .quest-card h3 { letter-spacing: .06em; }
+.school dd { line-height: 1.7; }
+.school dt { line-height: 1.96; }
+.school { gap: 8px; }
+.stage-node .duty { grid-template-columns: minmax(0, 410px); justify-content: center; row-gap: 8px; }
+.stage-node .duty li, .stage-node .duty li small { line-height: 1.65; }
+.skill-note { line-height: 1.7; word-break: keep-all; }
+.works .item-info p { line-height: 1.45; }
+@media (max-width: 760px) {
+  h2.sec-title, h3.map-title, h2.save-title { letter-spacing: -.3px; }
+  .status dt { font-size: 14px; }
+  .stage-node p.date, .stage p.date { font-size: 14px; font-weight: 800; }
+  .skill-group { font-size: 13px; font-weight: 800; }
+  .skill-note { font-size: 13.5px; }
+  .school { gap: 10px; }
+  .works .item-info p { font-size: 13px; word-spacing: 0; }
+  .works .item-info h3 { font-size: 17px; line-height: 1.35; }
+  .stage-node .duty { row-gap: 10px; }
+}
+/* 연락처: COPY·RESUME·COVER LETTER 높이 통일 */
+.mail .px-btn { height: 48px !important; margin-block: 0; }
+@media (max-width: 760px) { .mail .px-btn { width: 100%; margin-inline: 0; justify-content: center; } }
