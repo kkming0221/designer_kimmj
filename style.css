@@ -1713,3 +1713,8 @@ button.px-btn, a.px-btn, .tabs button {
 @media (max-width: 1209px) { .profile { grid-template-columns: minmax(0, 1fr); } }
 .status dd { word-break: keep-all; overflow-wrap: anywhere; }
 @media (max-width: 760px) { .status dd { white-space: normal; line-height: 1.35; } .status div { height: auto; min-height: 36px; padding: 4px 0; } }
+/* bulleted lines: career duties (left-aligned block) and academy curriculum */
+.stage-node .duty li { text-align: left; word-break: keep-all; }
+.qrow .course { grid-column: 1 / -1; list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 4px; text-align: left; font: 500 14.5px/1.5 var(--kor); color: #3E4366; }
+.qrow .course li { position: relative; padding-left: 14px; }
+.qrow .course li::before { content: ""; position: absolute; left: 1px; top: .55em; width: 5px; height: 5px; background: var(--orange); }
