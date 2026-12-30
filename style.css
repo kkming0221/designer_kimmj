@@ -1870,3 +1870,8 @@ button.px-btn, a.px-btn, .tabs button {
 /* ===== 1F PROFILE: 아침 사무실 벽지 (장식 없이 벽지만) ===== */
 .floor.f1 { background: url(assets/img/office-ceiling.png) 0 0 / 40px 20px repeat-x, url(assets/img/office-panel.png) 50% calc(100% - 36px) / 128px 152px repeat-x, url(assets/img/office-wallpaper.png) 0 0 / 64px 64px; image-rendering: pixelated; }
 @media (max-width: 760px) { .floor.f1 { background: url(assets/img/office-ceiling.png) 0 0 / 40px 20px repeat-x, url(assets/img/office-panel.png) 50% calc(100% - 36px) / 64px 76px repeat-x, url(assets/img/office-wallpaper.png) 0 0 / 64px 64px; } }
+
+/* ===== 3F SKILL: 픽셀 격자 바탕 + 얇은 연보라 창 ===== */
+.floor.f3 { --bar: 48px; image-rendering: pixelated; background: url(assets/img/skill-dots.png) 24px 16px / 80px 16px no-repeat, url(assets/img/skill-title.png) 0 0 / 32px 48px repeat-x, url(assets/img/skill-grid.png) 0 0 / 32px 32px, #ECEBFB; }
+.floor.f3::before { left: 0; right: 0; top: 0; height: 44px; justify-content: center; color: #5B54A8; }
+@media (max-width: 760px) { .floor.f3 { --bar: 48px; background: url(assets/img/skill-dots.png) 24px 16px / 80px 16px no-repeat, url(assets/img/skill-title.png) 0 0 / 32px 48px repeat-x, url(assets/img/skill-grid.png) 0 0 / 32px 32px, #ECEBFB; } .floor.f3::before { left: 0; top: 0; height: 44px; } }
