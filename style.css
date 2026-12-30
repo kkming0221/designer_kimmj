@@ -1741,3 +1741,9 @@ button.px-btn, a.px-btn, .tabs button {
   .menu-btn { width: 44px; height: 44px; }
   .status div:first-child dd { font-size: 17px; }
 }
+
+/* main visual: GAME START 25% smaller, lower scenery 20px further from it (PC) */
+.btn-lg { width: 224px; height: 55px !important; padding: 0 18px 2px !important; font-size: 13.5px !important; }
+.btn-lg .tri { width: 12px !important; height: 12px !important; }
+@media (min-width: 761px) { .start { --h: calc(var(--sh, 663px) - 60px); } }
+@media (max-width: 760px) { .btn-lg { width: 188px; height: 52px !important; } }
