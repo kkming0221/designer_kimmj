@@ -1866,3 +1866,7 @@ button.px-btn, a.px-btn, .tabs button {
 @media (max-width:760px) { .floor.f4 { padding-bottom: 130px !important; } .f4::after { height:105px !important;
   background: url(assets/img/shop-goods.png) 50% 3px/224px 40px no-repeat, url(assets/img/shop-counter.png) 0 100%/99px 62px repeat-x !important; } }
 @media (max-width:760px) { .floor.alt.f4 { --bar: 0px; } }
+
+/* ===== 1F PROFILE: 아침 사무실 벽지 (장식 없이 벽지만) ===== */
+.floor.f1 { background: url(assets/img/office-ceiling.png) 0 0 / 40px 20px repeat-x, url(assets/img/office-panel.png) 50% calc(100% - 36px) / 128px 152px repeat-x, url(assets/img/office-wallpaper.png) 0 0 / 64px 64px; image-rendering: pixelated; }
+@media (max-width: 760px) { .floor.f1 { background: url(assets/img/office-ceiling.png) 0 0 / 40px 20px repeat-x, url(assets/img/office-panel.png) 50% calc(100% - 36px) / 64px 76px repeat-x, url(assets/img/office-wallpaper.png) 0 0 / 64px 64px; } }
