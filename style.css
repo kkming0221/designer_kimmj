@@ -1882,3 +1882,9 @@ button.px-btn, a.px-btn, .tabs button {
   .floor.f3 { background-size: 80px 16px, 32px 48px, 16px 16px; }
   .floor.alt.f4 { background-size: 64px 64px !important; }
 }
+
+/* 모바일: 배경 칸 크기를 1F(세로줄 32px 간격)에 맞춤 */
+@media (max-width: 760px) {
+  .floor.alt.f2 { background-size: 128px 36px, 96px 48px !important; }
+  .floor.f3 { background-size: 80px 16px, 32px 48px, 32px 32px; }
+}
