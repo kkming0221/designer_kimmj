@@ -1062,6 +1062,11 @@ const CASES = [
   { t: "법무법인 홈페이지 솔루션 (E타입)", q: "테마에 맞게 문구와 이미지만 바꿔 간편하게 사이트를 만들 수 있는 템플릿 제작", r: "디자인 100%", p: ["차분한 컬러와 정돈된 레이아웃으로 법률 전문 분야에 신뢰감 형성", "콘텐츠 영역을 명확하게 구분하고 직관적인 메뉴 구조로 사용자 접근성 향상"], tools: "Photoshop,Illustrator" },
   { t: "정직유부 가맹 모집 랜딩 페이지", q: "유부초밥 프랜차이즈의 강점을 설명하고 창업 상담 신청으로 이어지는 랜딩 페이지", r: "디자인 100%", p: ["브랜드 아이덴티티와 메인 컬러를 활용해 전체 디자인에 통일감 부여", "실제 제품 사진과 감각적인 타이포그래피를 활용해 메뉴의 매력과 브랜드 신뢰도 전달"], tools: "Photoshop,Illustrator" },
 ];
+const DETAIL = {
+  1: { goal: "계절감을 살린 비주얼로 방문을 유도하고, 반복 참여를 이끄는 것", out: "메인 비주얼과 붕어빵 굽기 참여형 이벤트 페이지" },
+  12: { goal: "복잡하고 정돈되지 않은 메인 화면을 개선해 탐색을 단순하게 만드는 것", out: "VISITKOREA 앱 메인 화면 리뉴얼 제안 시안" },
+  13: { goal: "지나친 정보 노출을 줄이고 개인 맞춤 추천 중심으로 바꾸는 것", out: "대한민국 구석구석 앱 메인 화면 리뉴얼 제안서" },
+};
 const FIT_ALL = new Set([7, 8, 9]); // collages on a cream ground: shown whole inside the same frame (never cropped)
 const SHOT_TOP = new Set([5, 15, 16]); // site captures keep their header
 /* merged cards: one card, several works; tabs in the popup switch between them */
@@ -1130,6 +1135,11 @@ if (caseDialog) {
     shot.style.objectPosition = SHOT_TOP.has(n) ? "top" : "center";
     $(".case-quest").textContent = c.q;
     $(".case-role").textContent = c.r;
+    const d = DETAIL[n] || {}; // representative works also state the goal and the deliverable
+    $(".case-goal-row").hidden = !d.goal;
+    $(".case-goal").textContent = d.goal || "";
+    $(".case-out-row").hidden = !d.out;
+    $(".case-out").textContent = d.out || "";
     $(".case-scale-row").hidden = !c.s;
     $(".case-scale").textContent = c.s || "";
     $(".case-result-row").hidden = !c.res;
@@ -1170,7 +1180,7 @@ if (caseDialog) {
     e.preventDefault();
     e.stopImmediatePropagation();
     current = a;
-    $(".case-meta").textContent = a.querySelector(".item-info p").textContent;
+    $(".case-meta").textContent = `${a.querySelector(".item-info p").textContent} · ${a.querySelector(".item-info .year").textContent}`;
     vars.hidden = true;
     $(".case-body").classList.remove("grp");
     fill(n, workOf(n) || (a.dataset.open ? { open: a.dataset.open } : { href: a.dataset.href }));

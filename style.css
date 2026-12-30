@@ -1719,3 +1719,25 @@ button.px-btn, a.px-btn, .tabs button {
 .qrow .course { grid-column: 1 / -1; list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 4px; text-align: left; font: 500 14.5px/1.5 var(--kor); color: #3E4366; }
 .qrow .course li { position: relative; padding-left: 14px; }
 .qrow .course li::before { content: ""; position: absolute; left: 1px; top: .55em; width: 5px; height: 5px; background: var(--orange); }
+
+/* ---- portfolio polish: cards, filter, profile, skills ---- */
+.work-shot { position: relative; aspect-ratio: 16 / 10; background: var(--white); }
+.work-shot img, .work-shot.fit img { object-fit: contain; }
+.work-shot .pick { position: absolute; left: 10px; top: 10px; z-index: 1; padding: 6px 9px; background: var(--ink); color: var(--yellow); font: 700 12px/1 var(--kor); font-style: normal; }
+.works .item-info { display: grid; grid-template-rows: auto auto auto; gap: 6px; align-content: start; }
+.works .item-info p, .works .item-info h3 { margin: 0; }
+.works .item-info .year { font: 500 13px/1.4 var(--kor); color: var(--grey); }
+.case-shot img { object-fit: contain; }
+.tabs button, .tabs button:last-child { width: auto; min-width: 72px; padding-inline: 14px; }
+.status dd { font-size: 16px; font-weight: 600; }
+.status div:first-child dd { font-size: 20px; font-weight: 800; }
+.skill-name small { display: flex; flex-wrap: wrap; gap: 6px; }
+.skill-name small i { font-style: normal; padding: 4px 9px; background: #EEF1FB; color: #3E4366; font: 600 13.5px/1.4 var(--kor); word-break: keep-all; }
+.date .kind { margin-left: 8px; font: 700 12px/1 var(--kor); font-style: normal; color: var(--grey); }
+@media (max-width: 760px) {
+  .tabs { flex-wrap: wrap; }
+  .tabs button, .case-vars button, .cn-tabs button { height: 44px !important; }
+  .tabs button, .tabs button:last-child { min-width: 64px; }
+  .menu-btn { width: 44px; height: 44px; }
+  .status div:first-child dd { font-size: 17px; }
+}
