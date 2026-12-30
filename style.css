@@ -1780,7 +1780,7 @@ button.px-btn, a.px-btn, .tabs button {
 .case-dots i { width: 7px; height: 7px; background: #DDD6C3; }
 .case-dots i.on { background: var(--ink); }
 /* no rule under the last row (TOOLS): spacing and the footer colour separate it */
-#case .case-list > div:last-child, #case .case-list div.case-shots { background: none; border: 0; }
+#case .case-list > div:last-child { background: none; border: 0; }
 #zoom.cn { width: 96vw; max-width: 96vw; height: 94vh; max-height: 94vh; overflow: hidden; }
 #zoom[open] { display: flex; flex-direction: column; }
 #zoom .cn-head span { margin-right: auto; }
@@ -1788,15 +1788,7 @@ button.px-btn, a.px-btn, .tabs button {
 .zoom-view { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; background: #2A2A40; outline: 0; }
 .zoom-view img { display: block; max-width: 100%; height: auto; margin: 0 auto; cursor: zoom-in; }
 #zoom.actual .zoom-view img { max-width: none; cursor: zoom-out; }
-#case .case-list .case-out-row { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-#case .case-out { margin: 0 0 12px; }
-#case .case-out[hidden] { display: none; }
-#case .case-list div.case-shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; border: 0; }
-#case .case-list div.case-shots:empty { display: none; }
-#case .case-shots { align-items: start; }
-#case .case-shots .zoomable img { display: block; width: 100%; height: auto; border: 3px solid #F6E4A6; }
 @media (max-width: 760px) {
-  #case .case-list div.case-shots { grid-template-columns: minmax(0, 1fr); }
   #case.cn.cn-case { width: 94vw; max-width: 94vw; max-height: 90vh; max-height: 90dvh; }
   #case .case-body { padding: 18px 16px 24px; }
   #case .case-title { font-size: 21px; }
