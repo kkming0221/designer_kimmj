@@ -1070,7 +1070,7 @@ const VARIANTS = {
   12: [{ k: "VISITKOREA", n: 12, open: "page", page: "vk", label: "제안서 보기" }, { k: "구석구석", n: 13, open: "page", page: "gs", label: "제안서 보기" }],
   11: [{ k: "배너", n: 9, open: "banners" }, { k: "쿠폰", n: 7, open: "coupons" }],
   14: [
-    { k: "비트포비아", n: 6, open: "page", page: "bp", label: "전체 화면 보기", sub: { label: "실제 사이트 보기", href: "https://xdungeon.net/layout/res/home.php?go=main", btn: true } },
+    { k: "비트포비아", n: 6, href: "https://xdungeon.net/layout/res/home.php?go=main", label: "실제 사이트 보기" },
     { k: "법무법인", n: 15, href: "http://sinbiweb4.15440835.com/web/item.pc.php?num=60", label: "실제 사이트 보기" },
     { k: "페이브커피", n: 5, open: "page", page: "fave", label: "전체 화면 보기" },
     { k: "정직유부", n: 16, open: "page", page: "jjpc", label: "PC 화면 보기", sub: { label: "모바일 화면 보기", open: "page", page: "jjm", btn: true }, ext: { label: "실제 사이트 보기", href: "https://jjub0524.com/landing/web/home.php" } },
