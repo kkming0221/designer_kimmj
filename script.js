@@ -1092,10 +1092,11 @@ if (caseDialog) {
   const go = $(".case-go");
   // popup thumbnails: one shared URL rule, fetched ahead of time so the popup never waits on them
   const thumbUrl = (n) => (n === 6 ? "assets/work/case-6-t.webp" : `assets/work/case-${n}.webp`);
-  const thumbsOf = (a) => { const n = Number(a.dataset.case); return (VARIANTS[n] ? VARIANTS[n].map((v) => v.n) : [n]).filter((k) => CASES[k - 1]).map(thumbUrl); };
+  const thumbsOf = (a) => { const n = Number(a.dataset.case); return [thumbUrl(n)]; };
   const pageFirst = (pg) => { const p = pg && document.querySelector(`.work-proxies [data-page="${pg}"]`); return p && p.dataset.href ? p.dataset.href.split(",")[0] : null; };
   function warmTarget(t) { [t && t.page, t && t.sub && t.sub.page].forEach((pg) => { const u = pageFirst(pg); if (u) preload(u); }); }
-  const warmCard = (a) => { thumbsOf(a).forEach(preload); const list = VARIANTS[Number(a.dataset.case)]; if (list) list.forEach(warmTarget); };
+  const workOf = (n) => Object.values(VARIANTS).flat().find((v) => v.n === n); // where each work's button leads
+  const warmCard = (a) => { thumbsOf(a).forEach(preload); warmTarget(workOf(Number(a.dataset.case))); };
   items.forEach((a) => ["pointerenter", "focus", "touchstart"].forEach((ev) => a.addEventListener(ev, () => warmCard(a), { once: true, passive: true })));
   // once the page itself is up, quietly fetch every popup thumbnail (about 1 MB in all) unless the visitor saves data
   const warmAll = () => { const c = navigator.connection; if (c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || ""))) return; preloadAround([...new Set(items.flatMap(thumbsOf))], 0); };
@@ -1165,26 +1166,14 @@ if (caseDialog) {
     const a = e.target.closest(".items .item");
     if (!a || a.dataset.go) return;
     const n = Number(a.dataset.case); // data-case keeps each card tied to its info even when the grid is reordered
-    if (!CASES[n - 1] && !VARIANTS[n]) return;
+    if (!CASES[n - 1]) return;
     e.preventDefault();
     e.stopImmediatePropagation();
     current = a;
     $(".case-meta").textContent = a.querySelector(".item-info p").textContent;
-    const list = VARIANTS[n];
-    vars.hidden = !list;
-    $(".case-body").classList.toggle("grp", !!list && list.length > 3); // four tabs + the extra link: a lower preview so the popup still fits
-    if (list) {
-      const pick = (i) => {
-        [...vars.children].forEach((b, k) => { b.classList.toggle("on", k === i); b.setAttribute("aria-selected", k === i); });
-        fill(list[i].n, list[i]);
-        caseDialog.scrollTop = 0; // another tab: start from its thumbnail again
-      };
-      vars.replaceChildren(...list.map((v, i) => Object.assign(document.createElement("button"), { type: "button", textContent: v.k, role: "tab", onclick: () => pick(i) })));
-      pick(0);
-    } else {
-      vars.replaceChildren();
-      fill(n, a.dataset.open ? { open: a.dataset.open } : { href: a.dataset.href });
-    }
+    vars.hidden = true;
+    $(".case-body").classList.remove("grp");
+    fill(n, workOf(n) || (a.dataset.open ? { open: a.dataset.open } : { href: a.dataset.href }));
     document.documentElement.classList.add("modal-open");
     openAtTop(caseDialog);
   }, true);
@@ -1386,4 +1375,38 @@ document.querySelectorAll(".spot").forEach((spot) => spot.addEventListener("clic
   phone.addEventListener("change", later);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(later);
   if (!img.complete) img.addEventListener("load", later);
+})();
+
+/* =========================================================
+   Works slider: arrows, position count, mouse drag
+   ========================================================= */
+(() => {
+  const track = document.querySelector(".works .items");
+  if (!track) return;
+  const prev = document.querySelector(".works-btn.wb-prev"), next = document.querySelector(".works-btn.wb-next"), count = document.querySelector(".works-count");
+  const shown = () => [...track.querySelectorAll(".item:not(.hide)")];
+  const step = () => { const c = shown()[0]; return c ? c.offsetWidth + parseFloat(getComputedStyle(track).columnGap || 0) : 0; };
+  function state() {
+    const total = shown().length, end = track.scrollWidth - track.clientWidth;
+    const i = track.scrollLeft >= end - 4 ? total : Math.min(total, Math.round(track.scrollLeft / (step() || 1)) + 1);
+    count.textContent = `${i} / ${total}`;
+    prev.disabled = track.scrollLeft < 4;
+    next.disabled = track.scrollLeft >= end - 4;
+  }
+  prev.addEventListener("click", () => track.scrollBy({ left: -step(), behavior: "smooth" }));
+  next.addEventListener("click", () => track.scrollBy({ left: step(), behavior: "smooth" }));
+  track.addEventListener("scroll", () => requestAnimationFrame(state), { passive: true });
+  addEventListener("resize", state);
+  document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => { track.scrollLeft = 0; state(); }));
+  let from = null, left = 0, moved = false;
+  track.addEventListener("pointerdown", (e) => { if (e.pointerType === "mouse" && e.button === 0) { from = e.clientX; left = track.scrollLeft; moved = false; } });
+  addEventListener("pointermove", (e) => {
+    if (from === null) return;
+    if (Math.abs(e.clientX - from) > 6) { moved = true; track.classList.add("dragging"); }
+    if (moved) track.scrollLeft = left - (e.clientX - from);
+  });
+  addEventListener("pointerup", () => { from = null; track.classList.remove("dragging"); });
+  // a drag must not open the card under the pointer
+  addEventListener("click", (e) => { if (moved && track.contains(e.target)) { e.preventDefault(); e.stopPropagation(); } moved = false; }, true);
+  state();
 })();

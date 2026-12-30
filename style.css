@@ -1687,3 +1687,29 @@ button.px-btn, a.px-btn, .tabs button {
 
 .room-talk { pointer-events: none; } /* objects under the bubble stay clickable */
 .room-close { pointer-events: auto; }
+
+/* 4F works: full-width sideways slider, one screenshot per work */
+.works { --card: clamp(280px, 40vw, 600px); --side: max(24px, (100% - 1126px) / 2); width: 100%; margin-top: 8px; }
+.works .items { display: flex; grid-template-columns: none; gap: 28px; margin: 0; padding: 8px var(--side) 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--side); scrollbar-width: none; cursor: grab; }
+.works .items::-webkit-scrollbar { display: none; }
+.works .items.dragging { scroll-snap-type: none; cursor: grabbing; }
+.works .items.dragging .item { cursor: grabbing; }
+.works .item { flex: 0 0 var(--card); scroll-snap-align: start; -webkit-user-drag: none; user-select: none; }
+.works .item.hide { display: none; }
+.work-shot { aspect-ratio: 1230 / 810; overflow: hidden; background: #FFF8EC; border-bottom: 4px solid #F6E4A6; }
+.work-shot img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .25s; }
+.work-shot.top img { object-position: top; }
+.work-shot.fit img { object-fit: contain; }
+.works .item:hover img { transform: scale(1.03); }
+.works-nav { display: flex; justify-content: center; align-items: center; gap: 20px; margin-top: 14px; }
+.works-btn { width: 48px; height: 40px; border: 0; background: var(--ink); color: var(--yellow); cursor: pointer; }
+.works-btn:disabled { opacity: .3; cursor: default; }
+.works-count { min-width: 64px; text-align: center; font: 14px/1 var(--pixel); color: var(--ink); }
+@media (max-width: 760px) { .works { --card: 84%; --side: 20px; } .works .items { gap: 16px; } }
+/* arrows sit on the sides of the thumbnails so they are visible without scrolling down */
+.works { position: relative; }
+.works .works-btn { position: absolute; z-index: 3; top: calc(var(--card) * .33 - 16px); box-shadow: 0 4px 0 rgba(27, 27, 47, .3); }
+.works .works-btn.wb-prev { left: max(12px, var(--side) - 66px); }
+.works .works-btn.wb-next { right: max(86px, var(--side) - 66px); }
+.works .works-btn:disabled { opacity: 0; pointer-events: none; }
+@media (max-width: 760px) { .works { --card: 84vw; } .works .works-btn { top: calc(var(--card) * .33 - 12px); } .works .works-btn.wb-prev { left: 6px; } .works .works-btn.wb-next { right: 6px; } }
