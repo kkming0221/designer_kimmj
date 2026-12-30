@@ -324,10 +324,10 @@
     <div class="cn-head"><span>ITEM INFO</span><button type="button" class="cn-close" aria-label="닫기">X</button></div>
     <div class="case-body">
       <div class="case-vars" role="tablist" aria-label="작업 선택" hidden></div>
-      <figure class="case-shot"><img alt="" width="960" height="600" decoding="async" /></figure>
       <p class="case-meta"></p>
       <h3 class="case-title" id="caseLabel"></h3>
       <p class="case-note" hidden></p>
+      <figure class="case-shot"><button type="button" class="zoomable" aria-label="이미지 크게 보기"><img alt="" decoding="async" /></button></figure>
       <dl class="case-list">
         <div><dt>QUEST</dt><dd class="case-quest"></dd></div>
         <div class="case-goal-row" hidden><dt>GOAL</dt><dd class="case-goal"></dd></div>
@@ -343,7 +343,18 @@
         <a class="case-sub" href="#" hidden></a>
         <a class="case-ext" href="#" target="_blank" rel="noopener" hidden></a>
       </div>
+      <section class="case-gallery" aria-label="작업 이미지" hidden></section>
     </div>
+    <nav class="case-nav" aria-label="프로젝트 이동">
+      <button type="button" class="case-prev"><i class="tri"></i><span>이전<em> 프로젝트</em></span></button>
+      <p class="case-count" aria-live="polite"></p>
+      <button type="button" class="case-next"><span>다음<em> 프로젝트</em></span><i class="tri"></i></button>
+    </nav>
+  </dialog>
+
+  <dialog class="cn" id="zoom" aria-label="이미지 확대 보기">
+    <div class="cn-head"><span>ZOOM</span><button type="button" class="zoom-size">원본 크기</button><button type="button" class="cn-close" aria-label="닫기">X</button></div>
+    <div class="zoom-view" tabindex="-1"><img alt="" /></div>
   </dialog>
 
   <div class="toast" id="toast" role="status"></div>

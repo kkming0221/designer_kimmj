@@ -1067,6 +1067,19 @@ const DETAIL = {
   12: { goal: "복잡하고 정돈되지 않은 메인 화면을 개선해 탐색을 단순하게 만드는 것", out: "VISITKOREA 앱 메인 화면 리뉴얼 제안 시안" },
   13: { goal: "지나친 정보 노출을 줄이고 개인 맞춤 추천 중심으로 바꾸는 것", out: "대한민국 구석구석 앱 메인 화면 리뉴얼 제안서" },
 };
+/* extra result images shown under the details (all of them already part of this portfolio) */
+const cards = (s, len) => Array.from({ length: len }, (_, i) => `assets/cardnews/${s}/${String(i + 1).padStart(2, "0")}.webp`);
+const GALLERY = {
+  1: [{ cap: "모바일 화면", src: ["assets/work/case-1-m.webp"], cls: "narrow" }],
+  2: [{ cap: "모바일 화면", src: ["assets/work/case-2-m.webp"], cls: "narrow" }],
+  4: [{ cap: "모바일 화면", src: ["assets/work/case-4-m.webp"], cls: "narrow" }],
+  6: ["메인", "테마", "예약 · 시간 선택", "예약 · 정보 입력", "공지사항"].map((cap, i) => ({ cap, src: [`assets/agency/bp-${i + 1}.webp`] })),
+  8: [8, 8, 8, 8, 10, 7].map((len, i) => ({ cap: `시리즈 ${i + 1}`, src: cards(i + 1, len), cls: "grid" })),
+  12: [{ cap: "제안서", page: "vk" }],
+  13: [{ cap: "제안서", page: "gs" }],
+  15: [{ cap: "PC 화면", src: ["assets/agency/law-1.webp"] }],
+  16: [{ cap: "PC 화면", src: ["assets/agency/jjpc-1.webp"] }, { cap: "모바일 화면", src: ["assets/agency/jjm-1.webp", "assets/agency/jjm-2.webp"], cls: "narrow" }],
+};
 const FIT_ALL = new Set([7, 8, 9]); // collages on a cream ground: shown whole inside the same frame (never cropped)
 const SHOT_TOP = new Set([5, 15, 16]); // site captures keep their header
 /* merged cards: one card, several works; tabs in the popup switch between them */
@@ -1132,7 +1145,6 @@ if (caseDialog) {
     warmTarget(to); // the full-page image behind the button starts downloading while the person reads the popup
     shot.parentElement.classList.toggle("fit", FIT_ALL.has(n));
     shot.alt = `${c.t} 작업 화면`;
-    shot.style.objectPosition = SHOT_TOP.has(n) ? "top" : "center";
     $(".case-quest").textContent = c.q;
     $(".case-role").textContent = c.r;
     const d = DETAIL[n] || {}; // representative works also state the goal and the deliverable
@@ -1146,6 +1158,7 @@ if (caseDialog) {
     $(".case-result").replaceChildren(...[].concat(c.res || []).map((t) => Object.assign(document.createElement("span"), { textContent: t })));
     $(".case-point").replaceChildren(...[].concat(c.p).map((t) => Object.assign(document.createElement("span"), { textContent: t })));
     $(".case-tools").replaceChildren(...c.tools.split(",").map((t) => Object.assign(document.createElement("span"), { textContent: t })));
+    renderGallery(n, c.t);
     target = to;
     go.querySelector("span").textContent = to.label || "작업물 보기";
     go.href = to.href || "#";
@@ -1164,6 +1177,71 @@ if (caseDialog) {
       if (to.sub.href) { sub.target = "_blank"; sub.rel = "noopener"; } else { sub.removeAttribute("target"); sub.removeAttribute("rel"); }
     }
   }
+  const gallery = $(".case-gallery");
+  function renderGallery(n, title) {
+    const groups = (GALLERY[n] || []).map((g) => {
+      const list = g.src || document.querySelector(`.work-proxies [data-page="${g.page}"]`).dataset.href.split(",");
+      const box = Object.assign(document.createElement("div"), { className: `case-group ${g.cls || ""}` });
+      box.append(Object.assign(document.createElement("h4"), { textContent: g.cap }));
+      const pics = Object.assign(document.createElement("div"), { className: "case-pics" });
+      list.forEach((src, i) => {
+        const b = Object.assign(document.createElement("button"), { type: "button", className: "zoomable" });
+        b.setAttribute("aria-label", `${g.cap} ${i + 1} 크게 보기`);
+        b.append(Object.assign(document.createElement("img"), { loading: "lazy", decoding: "async", alt: `${title} ${g.cap} ${i + 1}`, src }));
+        pics.append(b);
+      });
+      box.append(pics);
+      return box;
+    });
+    gallery.hidden = !groups.length;
+    gallery.replaceChildren(...groups);
+  }
+
+  /* click any result image to see it large; click again for the original pixel size */
+  const zoom = document.getElementById("zoom");
+  const zoomImg = zoom.querySelector(".zoom-view img");
+  const zoomBtn = zoom.querySelector(".zoom-size");
+  const setActual = (on) => { zoom.classList.toggle("actual", on); zoomBtn.textContent = on ? "화면 맞춤" : "원본 크기"; };
+  caseDialog.addEventListener("click", (e) => {
+    const b = e.target.closest(".zoomable");
+    if (!b) return;
+    const img = b.querySelector("img");
+    zoomImg.src = img.currentSrc || img.src;
+    zoomImg.alt = img.alt;
+    setActual(false);
+    zoom.showModal();
+    const view = zoom.querySelector(".zoom-view");
+    view.scrollTo(0, 0);
+    view.focus({ preventScroll: true });
+  });
+  zoomBtn.addEventListener("click", () => setActual(!zoom.classList.contains("actual")));
+  zoomImg.addEventListener("click", () => setActual(!zoom.classList.contains("actual")));
+  zoom.querySelector(".cn-close").addEventListener("click", () => zoom.close());
+  zoom.addEventListener("click", (e) => { if (e.target === zoom || e.target.classList.contains("zoom-view")) zoom.close(); });
+
+  /* previous / next follow the card order of the selected filter */
+  const listed = () => [...document.querySelectorAll(".items .item:not(.hide)")];
+  function show(a) {
+    const n = Number(a.dataset.case); // data-case keeps each card tied to its info even when the grid is reordered
+    current = a;
+    $(".case-meta").textContent = `${a.querySelector(".item-info p").textContent} · ${a.querySelector(".item-info .year").textContent}`;
+    vars.hidden = true;
+    $(".case-body").classList.remove("grp");
+    fill(n, workOf(n) || (a.dataset.open ? { open: a.dataset.open } : { href: a.dataset.href }));
+    const list = listed(), i = list.indexOf(a);
+    $(".case-count").innerHTML = `<b>${i + 1}</b> / ${list.length}`;
+    $(".case-prev").disabled = i <= 0;
+    $(".case-next").disabled = i >= list.length - 1;
+    $(".case-body").scrollTop = 0;
+  }
+  function step(by) {
+    const list = listed(), a = list[list.indexOf(current) + by];
+    if (a) { show(a); $(".case-body").focus({ preventScroll: true }); }
+  }
+  $(".case-prev").addEventListener("click", () => step(-1));
+  $(".case-next").addEventListener("click", () => step(1));
+  caseDialog.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") step(-1); else if (e.key === "ArrowRight") step(1); });
+
   // opens a popup that lives on the card itself or on its hidden stand-in
   function launch(a, t) {
     const opener = a.dataset.open === t.open ? a : document.querySelector(`.work-proxies [data-open="${t.open}"]${t.page ? `[data-page="${t.page}"]` : ""}`);
@@ -1179,13 +1257,12 @@ if (caseDialog) {
     if (!CASES[n - 1]) return;
     e.preventDefault();
     e.stopImmediatePropagation();
-    current = a;
-    $(".case-meta").textContent = `${a.querySelector(".item-info p").textContent} · ${a.querySelector(".item-info .year").textContent}`;
-    vars.hidden = true;
-    $(".case-body").classList.remove("grp");
-    fill(n, workOf(n) || (a.dataset.open ? { open: a.dataset.open } : { href: a.dataset.href }));
+    show(a);
     document.documentElement.classList.add("modal-open");
     openAtTop(caseDialog);
+    $(".case-body").tabIndex = -1; // arrow keys and space scroll the details right away
+    $(".case-body").scrollTop = 0;
+    $(".case-body").focus({ preventScroll: true });
   }, true);
   // cards carry no link of their own, so Enter / Space open the info popup like a click
   items.forEach((a) => a.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); a.click(); } }));
