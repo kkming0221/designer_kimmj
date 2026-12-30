@@ -1067,10 +1067,8 @@ const DETAIL = {
   12: { goal: "복잡하고 정돈되지 않은 메인 화면을 개선해 탐색을 단순하게 만드는 것", out: "VISITKOREA 앱 메인 화면 리뉴얼 제안 시안" },
   13: { goal: "지나친 정보 노출을 줄이고 개인 맞춤 추천 중심으로 바꾸는 것", out: "대한민국 구석구석 앱 메인 화면 리뉴얼 제안서" },
 };
-/* OUTPUT: two to four key screens per work (only where there is more to show than the main image) */
-const shots = (n, len) => Array.from({ length: len }, (_, i) => `assets/output/${n}-${i + 1}.webp`);
+/* OUTPUT images: only the card-news work shows them */
 const OUTPUT = {
-  6: shots(6, 4), 12: shots(12, 3), 13: shots(13, 4), 15: shots(15, 4), 16: shots(16, 4),
   8: ["1/02", "2/03", "3/02", "5/02"].map((p) => `assets/cardnews/${p}.webp`),
 };
 const FIT_ALL = new Set([7, 8, 9]); // collages on a cream ground: shown whole inside the same frame (never cropped)
@@ -1214,7 +1212,8 @@ if (caseDialog) {
     $(".case-body").classList.remove("grp");
     fill(n, workOf(n) || (a.dataset.open ? { open: a.dataset.open } : { href: a.dataset.href }));
     const list = listed(), i = list.indexOf(a);
-    $(".case-count").innerHTML = `<b>${i + 1}</b> / ${list.length}`;
+    // number plus one pixel block per project, filled up to the current one
+    $(".case-count").innerHTML = `<span><b>${i + 1}</b> / ${list.length}</span><span class="case-dots" aria-hidden="true">${list.map((_, k) => `<i${k <= i ? ' class="on"' : ""}></i>`).join("")}</span>`;
     $(".case-prev").disabled = i <= 0;
     $(".case-next").disabled = i >= list.length - 1;
     $(".case-body").scrollTop = 0;
