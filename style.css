@@ -1899,3 +1899,6 @@ button.px-btn, a.px-btn, .tabs button {
 
 /* 4F: 상단 장식은 전등 2개만 (창문·선반 삭제) */
 .f4::before { background: url(assets/img/shop-lamp.png) left calc(50% - 250px) top 0 / 42px 120px no-repeat, url(assets/img/shop-lamp.png) left calc(50% + 250px) top 0 / 42px 120px no-repeat !important; }
+
+/* 2F: 좌우 창문 삭제 (깃발·랜턴만 유지) */
+.f2::before { background: url(assets/img/guild-banner-red.png) left calc(50% - 643px) top 36px / 70px 140px no-repeat, url(assets/img/guild-banner-navy.png) right calc(50% - 643px) top 36px / 70px 140px no-repeat, url(assets/img/guild-lamp.png) left calc(50% - 632px) top 640px / 48px 80px no-repeat, url(assets/img/guild-lamp.png) right calc(50% - 632px) top 640px / 48px 80px no-repeat !important; }
