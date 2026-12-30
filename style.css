@@ -1725,7 +1725,6 @@ button.px-btn, a.px-btn, .tabs button {
 .work-shot img, .work-shot.fit img { object-fit: cover; object-position: center; }
 .works .item-info { display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; align-content: start; align-items: center; }
 .works .item-info p, .works .item-info h3 { grid-column: 1 / -1; }
-.works .item-info .rep { justify-self: start; padding: 5px 8px; background: var(--ink); color: var(--yellow); font: 700 12px/1 var(--kor); font-style: normal; }
 .works .item-info p, .works .item-info h3 { margin: 0; }
 .works .item-info .year { font: 500 13px/1.4 var(--kor); color: var(--grey); }
 .case-shot img { object-fit: contain; }
