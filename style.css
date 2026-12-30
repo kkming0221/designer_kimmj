@@ -1888,3 +1888,11 @@ button.px-btn, a.px-btn, .tabs button {
   .floor.alt.f2 { background-size: 128px 36px, 96px 48px !important; }
   .floor.f3 { background-size: 80px 16px, 32px 48px, 32px 32px; }
 }
+
+/* 모바일: 층 타이틀 위 여백 통일 (상단 장식 아래 48px) */
+@media (max-width: 760px) {
+  #profile.floor .wrap { padding-top: 40px; }  /* 천장 20px */
+  #quest.floor .wrap { padding-top: 56px; }    /* 나무 기둥 36px */
+  #skill.floor .wrap { padding-top: 68px; }    /* 창 48px */
+  #item.floor .wrap { padding-top: 20px; }     /* 장식 없음 */
+}
