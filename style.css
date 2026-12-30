@@ -1896,3 +1896,6 @@ button.px-btn, a.px-btn, .tabs button {
   #skill.floor .wrap { padding-top: 68px; }    /* 창 48px */
   #item.floor .wrap { padding-top: 20px; }     /* 장식 없음 */
 }
+
+/* 4F: 상단 장식은 전등 2개만 (창문·선반 삭제) */
+.f4::before { background: url(assets/img/shop-lamp.png) left calc(50% - 250px) top 0 / 42px 120px no-repeat, url(assets/img/shop-lamp.png) left calc(50% + 250px) top 0 / 42px 120px no-repeat !important; }
