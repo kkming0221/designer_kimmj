@@ -1072,7 +1072,7 @@ const SHOT_TOP = new Set([5, 15, 16]); // site captures keep their header
 /* merged cards: one card, several works; tabs in the popup switch between them */
 const VARIANTS = {
   10: [{ k: "겨울", n: 1, href: "https://kkming0221.github.io/winter-event-portfolio/" }, { k: "가을", n: 2, href: "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=220&vcontsId=1593398" }, { k: "전통시장", n: 4, href: "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=220&vcontsId=250553" }],
-  12: [{ k: "VISITKOREA", n: 12, open: "page", page: "vk", label: "제안서 보기" }, { k: "구석구석", n: 13, open: "page", page: "gs", label: "제안서 보기" }],
+  12: [{ k: "VISITKOREA", n: 12, open: "page", page: "vk" }, { k: "구석구석", n: 13, open: "page", page: "gs" }],
   11: [{ k: "배너", n: 9, open: "banners" }, { k: "쿠폰", n: 7, open: "coupons" }],
   14: [
     { k: "비트포비아", n: 6, href: "https://xdungeon.net/layout/res/home.php?go=main" },
@@ -1112,7 +1112,7 @@ if (caseDialog) {
   const acts = $(".case-acts");
   const vars = $(".case-vars");
   let current = null; // the card
-  let target = null; // what "작업물 보기" opens: { href } or { open }
+  let target = null; // what "바로가기" opens: { href } or { open }
   $(".cn-close").addEventListener("click", () => caseDialog.close());
   caseDialog.addEventListener("click", (e) => { if (e.target === caseDialog) caseDialog.close(); });
   caseDialog.addEventListener("close", () => { if (!document.querySelector("dialog[open]")) document.documentElement.classList.remove("modal-open"); }); // the work popup may already be open
@@ -1144,8 +1144,7 @@ if (caseDialog) {
     $(".case-point").replaceChildren(...[].concat(c.p).map((t) => Object.assign(document.createElement("span"), { textContent: t })));
     $(".case-tools").replaceChildren(...c.tools.split(",").map((t) => Object.assign(document.createElement("span"), { textContent: t })));
     target = to;
-    // a live page says so; the winter link is the rebuilt demo, not the original site
-    go.querySelector("span").textContent = to.label || (to.href && n !== 1 ? "실제 사이트 가기" : "작업물 보기");
+    go.querySelector("span").textContent = "바로가기";
     go.href = to.href || "#";
     if (to.href) { go.target = "_blank"; go.rel = "noopener"; } else { go.removeAttribute("target"); go.removeAttribute("rel"); }
     // optional second action: a text link under the main button, or (btn) a second yellow button on the same row
