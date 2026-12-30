@@ -1706,3 +1706,10 @@ button.px-btn, a.px-btn, .tabs button {
 .works-count { min-width: 64px; text-align: center; font: 14px/1 var(--pixel); color: var(--ink); }
 @media (max-width: 760px) { .works { --card: 84%; --side: 20px; } .works .items { gap: 16px; } }
 @media (max-width: 760px) { .works { --card: 84vw; } }
+
+/* long profile values wrap inside the box on narrow phones */
+.profile-info, .status dd { min-width: 0; }
+.profile { grid-template-columns: 516px minmax(0, 560px); }
+@media (max-width: 1209px) { .profile { grid-template-columns: minmax(0, 1fr); } }
+.status dd { word-break: keep-all; overflow-wrap: anywhere; }
+@media (max-width: 760px) { .status dd { white-space: normal; line-height: 1.35; } .status div { height: auto; min-height: 36px; padding: 4px 0; } }
