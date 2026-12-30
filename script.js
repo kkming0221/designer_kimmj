@@ -1066,7 +1066,7 @@ const FIT_ALL = new Set([7, 8, 9]); // collages on a cream ground: shown whole i
 const SHOT_TOP = new Set([5, 15, 16]); // site captures keep their header
 /* merged cards: one card, several works; tabs in the popup switch between them */
 const VARIANTS = {
-  10: [{ k: "겨울", n: 1, href: "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=220&vcontsId=1594889" }, { k: "가을", n: 2, href: "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=220&vcontsId=1593398" }, { k: "전통시장", n: 4, href: "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=220&vcontsId=250553" }],
+  10: [{ k: "겨울", n: 1, href: "https://kkming0221.github.io/winter-event-portfolio/" }, { k: "가을", n: 2, href: "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=220&vcontsId=1593398" }, { k: "전통시장", n: 4, href: "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=220&vcontsId=250553" }],
   12: [{ k: "VISITKOREA", n: 12, open: "page", page: "vk", label: "제안서 보기" }, { k: "구석구석", n: 13, open: "page", page: "gs", label: "제안서 보기" }],
   11: [{ k: "배너", n: 9, open: "banners" }, { k: "쿠폰", n: 7, open: "coupons" }],
   14: [
