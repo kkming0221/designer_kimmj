@@ -1766,11 +1766,11 @@ button.px-btn, a.px-btn, .tabs button {
 #case .case-list dd { font-size: 17px; line-height: 1.6; }
 #case .case-result-row dd { padding: 14px 16px; background: var(--cream); }
 .case-nav { flex: none; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 20px; padding: 14px 24px; background: #FFF4DC; }
-.case-nav button { display: flex; align-items: center; justify-content: center; gap: 10px; width: 156px; height: 46px; padding: 0; border: 3px solid var(--ink); background: var(--yellow); color: var(--ink); font: 800 14px/1 var(--kor); cursor: pointer; }
+.case-nav button { display: flex; align-items: center; justify-content: center; gap: 10px; width: 120px; height: 46px; padding: 0; border: 0; background: var(--yellow); color: var(--ink); font: 800 14px/1 var(--kor); cursor: pointer; }
 .case-prev { justify-self: start; }
 .case-next { justify-self: end; }
 @media (hover: hover) { .case-nav button:not(:disabled):hover { background: var(--ink); color: var(--yellow); } }
-.case-nav button:disabled { border-color: #C9C4B6; background: transparent; color: #A8A395; cursor: default; }
+.case-nav button:disabled { background: #E6E1D3; color: #A8A395; cursor: default; }
 .case-nav button em { font-style: normal; }
 .case-nav .tri { flex: none; width: 10px; height: 10px; margin: 0; }
 .case-prev .tri { transform: scaleX(-1); }
