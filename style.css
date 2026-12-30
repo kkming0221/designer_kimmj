@@ -1675,11 +1675,15 @@ button.px-btn, a.px-btn, .tabs button {
 }
 
 /* 1F office: same height as the profile column; the room picture has spare floor below that gets trimmed */
-.office { aspect-ratio: 128 / 120; position: relative; }
+.office { aspect-ratio: 128 / 138; position: relative; }
 .office img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: 50% 0; }
-.room-map { inset: 0 0 auto; aspect-ratio: 128 / 120; } /* hotspots stay on the original room */
+.office-tip { top: 67.4%; }
+.room-map { inset: 0 0 auto; aspect-ratio: 128 / 138; }
 @media (min-width: 1210px) {
   .office-wrap { align-self: stretch; display: flex; flex-direction: column; }
   .office { flex: 1; aspect-ratio: auto; }
-  .office-tip { top: 332px; }
+  .office-tip { top: 372px; }
 }
+
+.room-talk { pointer-events: none; } /* objects under the bubble stay clickable */
+.room-close { pointer-events: auto; }
